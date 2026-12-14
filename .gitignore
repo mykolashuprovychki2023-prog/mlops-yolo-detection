@@ -8,10 +8,8 @@ __pycache__/
 runs/
 models/
 # Datasets are tracked by DVC, not Git
-/datasets/*
-!/datasets/.gitkeep
-!/datasets/.gitignore
-!/datasets/*.dvc
+/datasets/construction-ppe/
+/datasets/construction-ppe-small/
 data/raw/
 data/processed/
 *.pt
