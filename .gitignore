@@ -7,7 +7,11 @@ __pycache__/
 .ipynb_checkpoints/
 runs/
 models/
-datasets/
+# Datasets are tracked by DVC, not Git
+/datasets/*
+!/datasets/.gitkeep
+!/datasets/.gitignore
+!/datasets/*.dvc
 data/raw/
 data/processed/
 *.pt
