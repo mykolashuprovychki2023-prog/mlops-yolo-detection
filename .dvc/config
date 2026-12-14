@@ -1,0 +1,4 @@
+[core]
+    remote = localstorage
+['remote "localstorage"']
+    url = /home/maestro/dvc-storage/mlops-yolo-detection
