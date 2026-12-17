@@ -10,3 +10,4 @@ pandas
 numpy
 python-dotenv
 dvc
+mlflow==3.17.1

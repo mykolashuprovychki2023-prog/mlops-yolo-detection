@@ -1,0 +1,25 @@
+# MLflow Tracking Server (ЛР4). Запуск з кореня проєкту:
+#   docker compose -f configs/mlflow/compose.yaml up -d
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.17.1   # та сама версія, що й pip install mlflow==3.17.1
+    container_name: mlflow-server
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5000:5000"              # лише локальний інтерфейс сервера, доступ через SSH-тунель
+    volumes:
+      - ../../data/mlflow-server:/mlflow   # mlflow.db і artifacts/ живуть на диску VM, а не в контейнері
+    command:
+      - mlflow
+      - server
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "5000"
+      - --workers
+      - "1"
+      - --backend-store-uri
+      - sqlite:////mlflow/mlflow.db
+      - --serve-artifacts
+      - --artifacts-destination
+      - /mlflow/artifacts

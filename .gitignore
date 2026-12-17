@@ -20,3 +20,7 @@ data/processed/
 *.tar.gz
 # тестове зображення, яке YOLO завантажує під час smoke test
 bus.jpg
+
+# MLflow local data
+data/mlflow-local/
+data/mlflow-server/
